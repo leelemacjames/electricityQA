@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Physics: Current Electricity Q&A</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        select, input[type="text"] {
+            padding: 8px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .question-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .topic-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .topic-conceptual { background: #e3f2fd; color: #1565c0; }
+        .topic-calculation { background: #fff3e0; color: #e65100; }
+        .topic-drift { background: #f3e5f5; color: #6a1b9a; }
+        .topic-energy { background: #e8f5e9; color: #2e7d32; }
+        .topic-cells { background: #fce4ec; color: #c2185b; }
+        .topic-resistance { background: #fff9c4; color: #f57f17; }
+        .topic-emf { background: #ffebee; color: #c62828; }
+        .topic-power { background: #e0f2f1; color: #00695c; }
+        .topic-circuits { background: #f1f8e9; color: #558b2f; }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #212529;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .show-answer-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .show-answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .answer-section {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .answer-section.visible {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-text {
+            color: #495057;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .calculation {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #28a745;
+        }
+
+        .formula {
+            background: #e3f2fd;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            color: #1565c0;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .no-results h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        sup, sub {
+            font-size: 0.7em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .question-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Current Electricity Q&A</h1>
+            <p>IB Physics Practice Questions with Detailed Solutions</p>
+        </div>
+
+        <div class="controls">
+            <div class="filter-group">
+                <label for="topicFilter">Topic:</label>
+                <select id="topicFilter">
+                    <option value="all">All Topics</option>
+                    <option value="conceptual">Conceptual Understanding</option>
+                    <option value="drift">Drift Velocity</option>
+                    <option value="energy">Energy & Work</option>
+                    <option value="cells">Cells & EMF</option>
+                    <option value="resistance">Resistance & Ohm's Law</option>
+                    <option value="emf-internal">EMF & Internal Resistance</option>
+                    <option value="resistivity">Resistivity</option>
+                    <option value="power">Power</option>
+                    <option value="circuits">Circuit Analysis</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="typeFilter">Type:</label>
+                <select id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="calculation">Calculations</option>
+                    <option value="conceptual">Conceptual</option>
+                    <option value="explanation">Explanations</option>
+                </select>
+            </div>
+
+            <input type="text" id="searchBox" class="search-box" placeholder="Search questions...">
+        </div>
+
+        <div class="content">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalQuestions">0</div>
+                    <div class="stat-label">Total Questions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="visibleQuestions">0</div>
+                    <div class="stat-label">Showing</div>
+                </div>
+            </div>
+
+            <div id="questionsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                number: 1,
+                topic: 'conceptual',
+                type: 'conceptual',
+                worksheet: 1,
+                question: "What is meant by the free electron concentration in a metal?",
+                answer: "The number of free electrons per unit volume.",
+                formula: "n = N/V (where n is concentration in m⁻³)"
+            },
+            {
+                number: 2,
+                topic: 'conceptual',
+                type: 'explanation',
+                worksheet: 1,
+                question: "Why might a good electrical conductor also be a good thermal conductor?",
+                answer: "Both electrical conductivity and thermal conductivity in a metal depend on the transmission of energy by free electrons. If the metal is a good electrical conductor it will therefore be a good thermal conductor.",
+                explanation: "Free electrons serve dual roles: (1) carrying charge for electrical conduction, (2) transferring kinetic energy for thermal conduction."
+            },
+            {
+                number: 3,
+                topic: 'drift',
+                type: 'calculation',
+                worksheet: 1,
+                question: "Calculate the current flowing in a copper wire of cross-sectional area 2×10⁻⁷ m² if the drift velocity is 3.5×10⁻⁴ ms⁻¹. (Free electron concentration for copper = 8.5×10²⁸ m⁻³)",
+                answer: "I = nAve = 8.5×10²⁸ × 2×10⁻⁷ × 3.5×10⁻⁴ × 1.6×10⁻¹⁹ = 0.952 A",
+                formula: "I = nAve",
+                calculation: `Given:
+• n = 8.5×10²⁸ m⁻³
+• A = 2×10⁻⁷ m²
+• v = 3.5×10⁻⁴ ms⁻¹
+• e = 1.6×10⁻¹⁹ C
+
+I = nAve
+I = 8.5×10²⁸ × 2×10⁻⁷ × 3.5×10⁻⁴ × 1.6×10⁻¹⁹
+I = 0.952 A`
+            },
+            {
+                number: 4,
+                topic: 'drift',
+                type: 'calculation',
+                worksheet: 1,
+                question: "Calculate the drift velocity in a silver wire of diameter 0.26 mm if a current of 20 mA flows through it. (Free electron concentration for silver = 5.9×10²⁸ m⁻³)",
+                answer: "v = 4×10⁻⁵ ms⁻¹ = 0.04 mms⁻¹",
+                formula: "v = I/(nAe)",
+                calculation: `First find area:
+A = πr² = π × (0.13×10⁻³)² = 5.3×10⁻⁸ m²
+
+Given:
+• I = 20×10⁻³ A
+• n = 5.9×10²⁸ m⁻³
+• e = 1.6×10⁻¹⁹ C
+
+v = I/(nAe)
+v = 20×10⁻³/(5.9×10²⁸ × 5.3×10⁻⁸ × 1.6×10⁻¹⁹)
+v = 4×10⁻⁵ ms⁻¹ = 0.04 mms⁻¹`
+            },
+            {
+                number: 5,
+                topic: 'energy',
+                type: 'calculation',
+                worksheet: 1,
+                question: "Calculate how much electrical energy is supplied by a 1.5V battery when: (a) a charge of 1000C passes through it (b) a current of 2.5A flows from it for 2s",
+                answer: "(a) 1500 J  (b) 7.5 J",
+                formula: "Electrical energy = VQ = VIt",
+                calculation: `(a) Energy = VQ = 1.5 × 1000 = 1500 J
+
+(b) Energy = VIt = 1.5 × 2.5 × 2 = 7.5 J`
+            },
+            {
+                number: 6,
+                topic: 'energy',
+                type: 'calculation',
+                worksheet: 1,
+                question: "How much energy is drawn from a 12V car battery if it is used to supply 200A for 1.5s to the starter motor?",
+                answer: "3600 J = 3.6 kJ",
+                formula: "Energy = VIt",
+                calculation: `Given:
+• V = 12 V
+• I = 200 A
+• t = 1.5 s
+
+Energy = VIt = 12 × 200 × 1.5 = 3600 J = 3.6 kJ`
+            },
+            {
+                number: 7,
+                topic: 'cells',
+                type: 'conceptual',
+                worksheet: 1,
+                question: "You have five 1.5V cells. Explain how you would connect them to give: (a) the highest output potential (b) a given current for the longest possible time (c) an output potential of 4.5V (you must use all the cells)",
+                answer: "(a) In series (b) In parallel (c) Four cells in series with one reversed, OR three cells in series with two in parallel",
+                explanation: `Series connection: voltages add, V_total = nV
+Parallel connection: capacity increases, same voltage
+Mixed: 4 cells forward + 1 reversed = 4(1.5) - 1.5 = 4.5V`
+            },
+            {
+                number: 8,
+                topic: 'circuits',
+                type: 'calculation',
+                worksheet: 1,
+                question: "10 identical torch bulbs are connected in series across a 12V d.c supply. (a) what is the p.d across each bulb (b) what is the potential at the join of the second and third bulbs from the negative terminal?",
+                answer: "(a) 1.2 V  (b) 2.4 V",
+                calculation: `(a) In series, voltage divides equally:
+V_bulb = V_total/n = 12/10 = 1.2 V
+
+(b) After 2 bulbs from negative terminal:
+V = 0 + 2 × 1.2 = 2.4 V`
+            },
+            {
+                number: 9,
+                topic: 'resistance',
+                type: 'explanation',
+                worksheet: 1,
+                question: "Why does the resistance of a metal increase as its temperature is raised?",
+                answer: "The atoms or ions in the crystal vibrate more vigorously, impeding the movement of the free electrons through the metal.",
+                explanation: "Temperature → increased lattice vibrations → more collisions with electrons → higher resistance. This is described by R_θ = R₀[1 + α(θ - θ₀)]"
+            },
+            {
+                number: 10,
+                topic: 'resistance',
+                type: 'calculation',
+                worksheet: 1,
+                question: "Calculate the current through: (a) 100Ω connected to 200V (b) 4700Ω connected to 12V (c) 150kΩ connected to 3V (d) 2.0MΩ connected to 10V",
+                answer: "(a) 2A  (b) 2.55×10⁻³ A  (c) 2×10⁻⁵ A = 0.02 mA  (d) 5×10⁻⁶ A = 5 µA",
+                formula: "I = V/R",
+                calculation: `(a) I = 200/100 = 2 A
+(b) I = 12/4700 = 2.55×10⁻³ A
+(c) I = 3/150000 = 2×10⁻⁵ A = 0.02 mA
+(d) I = 10/2000000 = 5×10⁻⁶ A = 5 µA`
+            },
+            {
+                number: 11,
+                topic: 'resistance',
+                type: 'calculation',
+                worksheet: 1,
+                question: "What is the resistance of: (a) a torch bulb that draws 0.3A from a 12V supply (b) an immersion heater that draws 10A from a 240V supply",
+                answer: "(a) 40Ω  (b) 24Ω",
+                formula: "R = V/I",
+                calculation: `(a) R = 12/0.3 = 40 Ω
+(b) R = 240/10 = 24 Ω`
+            },
+            {
+                number: 12,
+                topic: 'emf-internal',
+                type: 'conceptual',
+                worksheet: 1,
+                question: "What is meant by: (a) the E.M.F. of a cell (b) the internal resistance of a cell",
+                answer: "(a) The maximum possible voltage that the cell can deliver; the open circuit voltage of the cell. (b) The resistance of the cell itself.",
+                explanation: `EMF (ε): energy per unit charge supplied by cell
+Internal resistance (r): causes voltage drop inside cell
+Terminal voltage: V = ε - Ir`
+            },
+            {
+                number: 13,
+                topic: 'emf-internal',
+                type: 'explanation',
+                worksheet: 1,
+                question: "How does the internal resistance of a cell affect the current drawn from it?",
+                answer: "It limits it. Maximum current that it is possible to draw from a cell of e.m.f E and internal resistance r is E/r",
+                formula: "I_max = E/r (when external resistance = 0)"
+            },
+            {
+                number: 14,
+                topic: 'emf-internal',
+                type: 'calculation',
+                worksheet: 1,
+                question: "A cell of e.m.f 3.0V is connected to a resistor of 2700Ω and when a voltmeter of very high resistance is connected across its terminals the voltmeter reads 2.8V. (a) Explain the difference between these two voltages (b) Calculate the internal resistance of the cell",
+                answer: "(a) Electrical energy is converted to other forms within the cell itself. (b) Using E = V + Ir, current I = V/R = 2.8/2700 = 1.037×10⁻³ A, then r = (E-V)/I = (3.0-2.8)/1.037×10⁻³ ≈ 193Ω",
+                formula: "E = V + Ir, where E = EMF, V = terminal voltage",
+                calculation: `(a) Lost volts = Ir (energy dissipated in internal resistance)
+
+(b) Current in circuit:
+I = V/R = 2.8/2700 = 1.037×10⁻³ A
+
+Using E = V + Ir:
+3.0 = 2.8 + (1.037×10⁻³)r
+0.2 = (1.037×10⁻³)r
+r = 0.2/1.037×10⁻³ = 193 Ω`
+            },
+            {
+                number: 15,
+                topic: 'resistivity',
+                type: 'conceptual',
+                worksheet: 1,
+                question: "Define resistivity.",
+                answer: "The resistance between opposite faces of a unit cube of the material.",
+                formula: "ρ = RA/L (where ρ is in Ωm)"
+            },
+            {
+                number: 16,
+                topic: 'resistivity',
+                type: 'calculation',
+                worksheet: 1,
+                question: "Calculate the length of a constantan wire of cross sectional area 0.8×10⁻⁷ m² that would have a resistance of 2Ω (resistivity of constantan = 47×10⁻⁸ Ωm)",
+                answer: "L = 0.34 m = 34 cm",
+                formula: "L = RA/ρ",
+                calculation: `Given:
+• R = 2 Ω
+• A = 0.8×10⁻⁷ m²
+• ρ = 47×10⁻⁸ Ωm
+
+L = RA/ρ = (2 × 0.8×10⁻⁷)/(47×10⁻⁸)
+L = 0.34 m = 34 cm`
+            },
+            {
+                number: 17,
+                topic: 'resistivity',
+                type: 'calculation',
+                worksheet: 1,
+                question: "Calculate the resistivity of a material if a 1.5 m length of wire of that material with a diameter of 0.28 mm has a resistance of 2Ω",
+                answer: "ρ = 8.2×10⁻⁸ Ωm",
+                formula: "ρ = RA/L",
+                calculation: `First find area:
+r = 0.14×10⁻³ m
+A = πr² = π × (0.14×10⁻³)²
+
+ρ = RA/L = 2 × π(0.14×10⁻³)² / 1.5
+ρ = 8.2×10⁻⁸ Ωm`
+            },
+            {
+                number: 18,
+                topic: 'power',
+                type: 'calculation',
+                worksheet: 1,
+                question: "A 240V mains lamp draws a current of 2A from the supply when operating normally. Calculate: (a) the resistance of the lamp when hot (b) the power of the lamp when operating normally (c) the number of electrons passing through the lamp filament each second (d) the energy transferred to each coulomb by the supply (e) the energy transferred to each electron by the supply",
+                answer: "(a) 120Ω  (b) 480W  (c) 1.25×10¹⁹  (d) 240J  (e) 3.84×10⁻¹⁷ J",
+                calculation: `(a) R = V/I = 240/2 = 120 Ω
+
+(b) P = VI = 240 × 2 = 480 W
+
+(c) Charge per second = 2 C
+Number = 2/(1.6×10⁻¹⁹) = 1.25×10¹⁹ electrons
+
+(d) Energy per coulomb = V = 240 J/C
+
+(e) Energy per electron = Ve = 240 × 1.6×10⁻¹⁹
+= 3.84×10⁻¹⁷ J`
+            },
+            {
+                number: 19,
+                topic: 'power',
+                type: 'calculation',
+                worksheet: 1,
+                question: "What is the power of an electrical heater operating from 110V if the resistance of the heater is 15Ω?",
+                answer: "807 W",
+                formula: "P = V²/R",
+                calculation: `P = V²/R = 110²/15 = 12100/15 = 807 W`
+            },
+            {
+                number: 20,
+                topic: 'power',
+                type: 'calculation',
+                worksheet: 1,
+                question: "What is the power loss down a copper connecting lead 75cm long with a resistance of 0.13Ω per metre when a current of 4.5A flows through it?",
+                answer: "1.97 W",
+                formula: "P = I²R",
+                calculation: `Resistance of lead:
+R = 0.13 × 0.75 = 0.0975 Ω
+
+Power loss:
+P = I²R = 4.5² × 0.0975 = 1.97 W`
+            },
+            {
+                number: 21,
+                topic: 'drift',
+                type: 'calculation',
+                worksheet: 2,
+                question: "Calculate the current flowing in a copper wire of cross-sectional area 3×10⁻⁷ m² if the drift velocity is 0.25 mms⁻¹. (Free electron concentration in copper = 11×10²⁸ m⁻³)",
+                answer: "I = 1.32 A",
+                formula: "I = nAve",
+                calculation: `Given:
+• n = 11×10²⁸ m⁻³
+• A = 3×10⁻⁷ m²
+• v = 0.25×10⁻³ ms⁻¹
+• e = 1.6×10⁻¹⁹ C
+
+I = nAve
+I = 11×10²⁸ × 3×10⁻⁷ × 0.25×10⁻³ × 1.6×10⁻¹⁹
+I = 1.32 A`
+            },
+            {
+                number: 22,
+                topic: 'drift',
+                type: 'calculation',
+                worksheet: 2,
+                question: "Calculate the drift velocity in a silver wire of cross-sectional area 1.5×10⁻⁷ m² if a current of 30 mA flows through it. (Free electron concentration in silver = 7.4×10²⁸ m⁻³)",
+                answer: "v = 1.69×10⁻⁵ ms⁻¹ = 0.0169 mms⁻¹",
+                formula: "v = I/(nAe)",
+                calculation: `v = I/(nAe)
+v = 30×10⁻³/(7.4×10²⁸ × 1.5×10⁻⁷ × 1.6×10⁻¹⁹)
+v = 30×10⁻³/1776
+v = 1.69×10⁻⁵ ms⁻¹ = 0.0169 mms⁻¹`
+            },
+            {
+                number: 23,
+                topic: 'energy',
+                type: 'calculation',
+                worksheet: 2,
+                question: "Calculate how much electrical energy is supplied by a 12V battery when: (a) a charge of 2000C passes through it (b) a current of 3.5A flows from it for 25s",
+                answer: "(a) 24000 J  (b) 1050 J",
+                formula: "Energy = VQ = VIt",
+                calculation: `(a) Energy = VQ = 12 × 2000 = 24000 J
+
+(b) Energy = VIt = 12 × 3.5 × 25 = 1050 J`
+            },
+            {
+                number: 24,
+                topic: 'circuits',
+                type: 'calculation',
+                worksheet: 2,
+                question: "Calculate the resistance of the following combinations: (a) 100Ω and 50Ω connected in series (b) 100Ω and 50Ω connected in parallel (c) 100Ω and 50Ω connected in series and then connected in parallel with 200Ω",
+                answer: "(a) 150Ω  (b) 33.3Ω  (c) 85.7Ω",
+                formula: "Series: R = R₁ + R₂  |  Parallel: 1/R = 1/R₁ + 1/R₂",
+                calculation: `(a) Series: R = 100 + 50 = 150 Ω
+
+(b) Parallel: 1/R = 1/100 + 1/50 = 3/100
+R = 100/3 = 33.3 Ω
+
+(c) Series first: R_s = 150 Ω
+Then parallel with 200 Ω:
+1/R = 1/150 + 1/200 = 7/600
+R = 600/7 = 85.7 Ω`
+            },
+            {
+                number: 25,
+                topic: 'circuits',
+                type: 'explanation',
+                worksheet: 2,
+                question: "How does the theory of parallel circuits restrict the use of adapters and multiple output extension leads?",
+                answer: "Since the current from the supply is the sum of the currents in each appliance connected to the adapter, the total current must be limited. Devices which use large currents such as heaters should never be plugged into multiple outlet sockets.",
+                explanation: "In parallel: I_total = I₁ + I₂ + I₃ + ... Each device draws its full operating current. Risk of overheating cables if total exceeds rating."
+            },
+            {
+                number: 26,
+                topic: 'power',
+                type: 'calculation',
+                worksheet: 2,
+                question: "Calculate the power loss in an electrical transmission cable, 15km long, carrying a current of 100A at a potential of 200kV. The resistance per km of the cable is 0.2Ω.",
+                answer: "30 kW",
+                formula: "P = I²R",
+                calculation: `Total resistance:
+R = 15 × 0.2 = 3 Ω
+
+Power loss:
+P = I²R = 100² × 3 = 30000 W = 30 kW
+
+Note: High voltage transmission reduces power loss by reducing current for same power delivered.`
+            },
+            {
+                number: 27,
+                topic: 'power',
+                type: 'calculation',
+                worksheet: 2,
+                question: "What power is supplied to the heater of an electric bar fire with a resistance of 50Ω connected to the mains 240V supply?",
+                answer: "1152 W = 1.152 kW",
+                formula: "P = V²/R",
+                calculation: `P = V²/R = 240²/50 = 57600/50 = 1152 W = 1.152 kW`
+            },
+            {
+                number: 28,
+                topic: 'resistivity',
+                type: 'calculation',
+                worksheet: 2,
+                question: "Calculate the resistance between the large faces of a slab of germanium of thickness 1 mm and area 1.5 cm². (Resistivity of germanium = 0.65 Ωm)",
+                answer: "4.3 Ω",
+                formula: "R = ρL/A",
+                calculation: `Convert units:
+L = 1 mm = 1×10⁻³ m
+A = 1.5 cm² = 1.5×10⁻⁴ m²
+
+R = ρL/A = (0.65 × 1×10⁻³)/(1.5×10⁻⁴)
+R = 4.3 Ω`
+            }
+        ];
+
+        const questionsContainer = document.getElementById('questionsContainer');
+        const topicFilter = document.getElementById('topicFilter');
+        const typeFilter = document.getElementById('typeFilter');
+        const searchBox = document.getElementById('searchBox');
+        const totalQuestions = document.getElementById('totalQuestions');
+        const visibleQuestions = document.getElementById('visibleQuestions');
+
+        totalQuestions.textContent = questions.length;
+
+        function getTopicClass(topic) {
+            const topicMap = {
+                'conceptual': 'topic-conceptual',
+                'drift': 'topic-drift',
+                'energy': 'topic-energy',
+                'cells': 'topic-cells',
+                'resistance': 'topic-resistance',
+                'emf-internal': 'topic-emf',
+                'resistivity': 'topic-resistance',
+                'power': 'topic-power',
+                'circuits': 'topic-circuits'
+            };
+            return topicMap[topic] || 'topic-conceptual';
+        }
+
+        function getTopicName(topic) {
+            const topicNames = {
+                'conceptual': 'Conceptual',
+                'drift': 'Drift Velocity',
+                'energy': 'Energy',
+                'cells': 'Cells',
+                'resistance': 'Resistance',
+                'emf-internal': 'EMF & r',
+                'resistivity': 'Resistivity',
+                'power': 'Power',
+                'circuits': 'Circuits'
+            };
+            return topicNames[topic] || topic;
+        }
+
+        function renderQuestions(filteredQuestions) {
+            questionsContainer.innerHTML = '';
+            visibleQuestions.textContent = filteredQuestions.length;
+
+            if (filteredQuestions.length === 0) {
+                questionsContainer.innerHTML = `
+                    <div class="no-results">
+                        <h3>No questions found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredQuestions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.innerHTML = `
+                    <div class="question-header">
+                        <div>
+                            <span class="question-number">Q${q.number}</span>
+                            <span class="topic-badge ${getTopicClass(q.topic)}">${getTopicName(q.topic)}</span>
+                        </div>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <button class="show-answer-btn" onclick="toggleAnswer(${index})">Show Answer</button>
+                    <div class="answer-section" id="answer-${index}">
+                        ${q.formula ? `<div class="formula">📐 Formula: ${q.formula}</div>` : ''}
+                        <div class="answer-text"><strong>Answer:</strong> ${q.answer}</div>
+                        ${q.calculation ? `<div class="calculation">${q.calculation.replace(/\n/g, '<br>')}</div>` : ''}
+                        ${q.explanation ? `<div class="answer-text"><strong>Explanation:</strong> ${q.explanation}</div>` : ''}
+                    </div>
+                `;
+                questionsContainer.appendChild(card);
+            });
+        }
+
+        function toggleAnswer(index) {
+            const answerSection = document.getElementById(`answer-${index}`);
+            const button = answerSection.previousElementSibling;
+            
+            if (answerSection.classList.contains('visible')) {
+                answerSection.classList.remove('visible');
+                button.textContent = 'Show Answer';
+            } else {
+                answerSection.classList.add('visible');
+                button.textContent = 'Hide Answer';
+            }
+        }
+
+        function filterQuestions() {
+            const topicValue = topicFilter.value;
+            const typeValue = typeFilter.value;
+            const searchValue = searchBox.value.toLowerCase();
+
+            let filtered = questions;
+
+            if (topicValue !== 'all') {
+                filtered = filtered.filter(q => {
+                    if (topicValue === 'conceptual') return q.topic === 'conceptual';
+                    if (topicValue === 'drift') return q.topic === 'drift';
+                    if (topicValue === 'energy') return q.topic === 'energy';
+                    if (topicValue === 'cells') return q.topic === 'cells';
+                    if (topicValue === 'resistance') return q.topic === 'resistance';
+                    if (topicValue === 'emf-internal') return q.topic === 'emf-internal';
+                    if (topicValue === 'resistivity') return q.topic === 'resistivity';
+                    if (topicValue === 'power') return q.topic === 'power';
+                    if (topicValue === 'circuits') return q.topic === 'circuits';
+                    return true;
+                });
+            }
+
+            if (typeValue !== 'all') {
+                filtered = filtered.filter(q => q.type === typeValue);
+            }
+
+            if (searchValue) {
+                filtered = filtered.filter(q => 
+                    q.question.toLowerCase().includes(searchValue) ||
+                    q.answer.toLowerCase().includes(searchValue)
+                );
+            }
+
+            renderQuestions(filtered);
+        }
+
+        topicFilter.addEventListener('change', filterQuestions);
+        typeFilter.addEventListener('change', filterQuestions);
+        searchBox.addEventListener('input', filterQuestions);
+
+        // Initial render
+        renderQuestions(questions);
+    </script>
+</body>
+</html>
